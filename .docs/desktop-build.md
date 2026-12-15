@@ -32,10 +32,12 @@ pnpm tauri build --target x86_64-unknown-linux-gnu -- --locked
 
 ```powershell
 rustup target add x86_64-pc-windows-msvc
-pnpm tauri build --target x86_64-pc-windows-msvc -- --locked
+pnpm exec tauri build --target x86_64-pc-windows-msvc
 ```
 
 NSIS 安装包位于 `src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/`。
+
+PowerShell 传给原生程序的 `--` 分隔符可能被吞掉，因此上面的 PowerShell 命令不显式传 `--locked`。如果使用 Git Bash，可以写 `pnpm exec tauri build --target x86_64-pc-windows-msvc -- --locked`。
 
 ## macOS（Apple Silicon 和 Intel）
 

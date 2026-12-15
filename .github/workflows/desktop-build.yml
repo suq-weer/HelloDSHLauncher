@@ -49,7 +49,11 @@ jobs:
         with:
           targets: ${{ matrix.rust-targets }}
       - run: pnpm install --frozen-lockfile
-      - run: pnpm tauri build --ci --target ${{ matrix.bundle-target }} -- --locked
+      # PowerShell 会吞掉传给原生程序的 `--`，使 --locked 被 Tauri CLI 当成
+      # 自己的参数；统一用 bash 运行，确保 cargo 参数能正确转发。
+      - name: Build installers
+        shell: bash
+        run: pnpm exec tauri build --ci --target ${{ matrix.bundle-target }} -- --locked
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}
