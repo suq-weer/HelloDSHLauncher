@@ -1,0 +1,500 @@
+/*
+ * BA 主题 —— 全局视觉层。
+ *
+ * 依据 ba-frontend-style 技能：藏青文字、青蓝/浅蓝/白/黄四种按钮底色、
+ * 圆体标题、几何呼吸背景、分层斜面、白色内容卡。
+ *
+ * 本文件只定义视觉，不含业务逻辑；组件细节仍走各自的 scoped 样式。
+ * 颜色一律走 theme.css 里的 --dshl-* 语义令牌：浅色与深色是同一套结构，
+ * 只换承载面与文字层级，按钮的四种亮面填充保持不变。
+ */
+
+@import "./ba/ba.css";
+@import "./ba/ba-variants.css";
+@import "./theme.css";
+
+:root {
+  --dshl-page-padding: 22px clamp(16px, 3vw, 34px) 108px;
+  /* 右侧灵动岛占用的空间，正文要避开 */
+  --dshl-island-gutter: 96px;
+  /* 页面内容的最大宽度，超宽屏上不至于拉得太散 */
+  --dshl-page-max-width: 1220px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    "BA Rounded", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  background: var(--dshl-bg);
+  color: var(--dshl-text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 应用外壳：顶栏 + 正文 + 底部图标栏 */
+.dshl-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  background: var(--dshl-bg) url("./ba/background/Scenario_Bg.png") center top / cover no-repeat;
+  color: var(--dshl-text);
+}
+
+/* 两层几何贴图交替变亮，1.25 秒一个来回；只动背景，正文不跟着呼吸。 */
+.dshl-shell::before,
+.dshl-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-position: center top;
+  background-size: 1080px 1080px;
+  mix-blend-mode: screen;
+  opacity: 0.2;
+  animation: dshl-breathe 1.25s linear infinite alternate;
+}
+
+.dshl-shell::before {
+  background-image:
+    linear-gradient(
+      120deg,
+      transparent 20%,
+      #fff8 20% 38%,
+      transparent 38% 72%,
+      #ffffff45 72% 83%,
+      transparent 83%
+    ),
+    url("./ba/background/UITex_BGPoliLight_1.png");
+}
+
+.dshl-shell::after {
+  background-image: url("./ba/background/UITex_BGPoliLight_4.png");
+  animation-direction: alternate-reverse;
+  opacity: 0.5;
+}
+
+@keyframes dshl-breathe {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0.5;
+  }
+}
+
+/* 正文滚动区 */
+.dshl-main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  /* 右侧留出胶囊列，内容不被遮住 */
+  padding-right: var(--dshl-island-gutter);
+  scroll-behavior: smooth;
+}
+
+.dshl-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: var(--dshl-page-padding);
+  max-width: var(--dshl-page-max-width);
+  margin: 0 auto;
+}
+
+.dshl-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.dshl-page-head h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--dshl-text);
+}
+
+.dshl-page-desc {
+  margin: 6px 0 0;
+  color: var(--dshl-text-soft);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  max-width: 74ch;
+}
+
+/* 卡片网格 */
+.dshl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+}
+
+/* 空状态：虚线浅底，不做成深色空洞 */
+.dshl-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 44px 24px;
+  border: 1px dashed var(--dshl-line-strong);
+  border-radius: 10px;
+  text-align: center;
+  color: var(--dshl-text-soft);
+  background: var(--dshl-surface-translucent);
+}
+
+.dshl-empty p {
+  margin: 0;
+}
+
+.dshl-empty a {
+  color: var(--dshl-link);
+  font-weight: 700;
+}
+
+/* 提示条：浅蓝底 + 细青边，错误用描边与文字表达，不用红色按钮 */
+.dshl-note {
+  margin: 0;
+  padding: 11px 15px;
+  border-radius: 8px;
+  border-left: 4px solid var(--dshl-cyan);
+  background: var(--dshl-note-bg);
+  color: var(--dshl-note-text);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.dshl-note.is-warn {
+  border-left-color: var(--dshl-danger);
+  background: var(--dshl-danger-bg);
+  color: var(--dshl-danger-text);
+}
+
+.dshl-note strong {
+  color: inherit;
+}
+
+/* 等宽小字（路径、版本号） */
+.dshl-mono {
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+/* 状态点 */
+.dot-idle,
+.dot-launching,
+.dot-running,
+.dot-error {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.dot-idle {
+  background: var(--dshl-text-faint);
+}
+
+.dot-launching {
+  background: #f2c14e;
+  animation: dshl-pulse 1.1s ease-in-out infinite;
+}
+
+.dot-running {
+  background: #1f9d84;
+  animation: dshl-pulse 2s ease-in-out infinite;
+}
+
+.dot-error {
+  background: var(--dshl-danger);
+}
+
+@keyframes dshl-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* 表单控件统一形态：浅蓝白底 + 细描边，聚焦加深 */
+.dshl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  /* 独占一行的字段占满整行宽，不跟着内容宽度缩。
+     没有这条时，字段会按内容收缩，看起来像「此行没别的元素却没占满」。 */
+  width: 100%;
+  min-width: 0;
+}
+
+.dshl-field > .label,
+.dshl-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--dshl-text);
+}
+
+.dshl-input,
+select.dshl-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid var(--dshl-line-strong);
+  border-radius: 6px;
+  background: var(--dshl-surface-2);
+  color: var(--dshl-text);
+  font-size: 0.88rem;
+  font-family: inherit;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease;
+}
+
+select.dshl-input {
+  cursor: pointer;
+}
+
+.dshl-input:hover:not(:disabled) {
+  border-color: var(--dshl-line-hover);
+}
+
+.dshl-input:focus-visible {
+  outline: 3px solid var(--dshl-focus);
+  outline-offset: 1px;
+  border-color: var(--dshl-focus);
+  background: var(--dshl-surface);
+}
+
+.dshl-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.dshl-input[aria-invalid="true"] {
+  border-color: var(--dshl-danger);
+}
+
+.dshl-hint {
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--dshl-text-muted);
+}
+
+.dshl-hint.is-warn {
+  color: var(--dshl-danger);
+}
+
+/* 章节标题：深蓝斜面标题块 */
+.dshl-section-title {
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+  margin: 0 0 10px;
+  padding: 8px 26px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--dshl-text-inverse);
+}
+
+.dshl-section-title::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--dshl-navy);
+  transform: skewX(-30deg);
+  border-left: 5px solid var(--dshl-cyan);
+}
+
+/* 内容条：平直圆角白底，重复记录用这个 */
+.dshl-content-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: var(--dshl-surface);
+  box-shadow: 0 2px 6px var(--dshl-shadow-soft);
+}
+
+.dshl-content-row:hover {
+  box-shadow: 0 3px 9px var(--dshl-shadow-strong);
+}
+
+/* 面板：白色内容卡 */
+.dshl-panel {
+  background: var(--dshl-surface);
+  padding: 16px 18px;
+  border: 1px solid var(--dshl-line);
+  border-radius: 10px;
+  box-shadow: 0 3px 9px var(--dshl-shadow-weak);
+  min-width: 0;
+}
+
+/* 状态标签：藏青底白字为常态，其余用浅色底 */
+.dshl-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex: none;
+  background: var(--dshl-tag-bg);
+  color: var(--dshl-tag-text);
+  border: 1px solid var(--dshl-tag-border);
+}
+
+.dshl-tag.is-running {
+  background: var(--dshl-ok-bg);
+  color: var(--dshl-ok-text);
+  border-color: var(--dshl-ok-border);
+}
+
+.dshl-tag.is-launching {
+  background: var(--dshl-launch-bg);
+  color: var(--dshl-launch);
+  border-color: var(--dshl-launch-border);
+}
+
+.dshl-tag.is-error {
+  background: var(--dshl-danger-bg);
+  color: var(--dshl-danger-text);
+  border-color: var(--dshl-danger-border);
+}
+
+/* 开关行：左侧说明 + 右侧开关，触控热区足够 */
+.dshl-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.dshl-switch input {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: none;
+  width: 50px;
+  height: 28px;
+  margin: 0;
+  border: 1px solid var(--dshl-line-strong);
+  border-radius: 999px;
+  background: var(--dshl-switch-off);
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.dshl-switch input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--dshl-switch-knob);
+  box-shadow: 0 1px 3px var(--dshl-shadow-strong);
+  transition: transform 180ms cubic-bezier(0.3, 0.8, 0.3, 1.1);
+}
+
+.dshl-switch input:checked {
+  border-color: #4cb9df;
+  background: linear-gradient(120deg, #8ce9ff, #3fbdec);
+}
+
+.dshl-switch input:checked::after {
+  transform: translateX(22px);
+}
+
+.dshl-switch input:focus-visible {
+  outline: 3px solid var(--dshl-focus);
+  outline-offset: 3px;
+}
+
+.dshl-switch:has(input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.dshl-switch-text {
+  font-size: 0.9rem;
+  color: var(--dshl-text);
+  line-height: 1.4;
+}
+
+/* 统一滚动条外观，避免各页面滚动条宽窄不一 */
+.dshl-main::-webkit-scrollbar,
+.dshl-log-panel::-webkit-scrollbar,
+.island-log::-webkit-scrollbar {
+  width: 10px;
+}
+
+.dshl-main::-webkit-scrollbar-thumb,
+.dshl-log-panel::-webkit-scrollbar-thumb,
+.island-log::-webkit-scrollbar-thumb {
+  background: var(--dshl-scroll-thumb);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.dshl-main::-webkit-scrollbar-thumb:hover,
+.dshl-log-panel::-webkit-scrollbar-thumb:hover,
+.island-log::-webkit-scrollbar-thumb:hover {
+  background: var(--dshl-scroll-thumb-hover);
+  background-clip: content-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-launching,
+  .dot-running,
+  .dshl-shell::before,
+  .dshl-shell::after {
+    animation: none;
+  }
+
+  .dshl-main {
+    scroll-behavior: auto;
+  }
+}
+
+/* 窄屏时岛改成覆盖，正文不再留白 */
+@media (max-width: 760px) {
+  :root {
+    --dshl-island-gutter: 0px;
+  }
+}

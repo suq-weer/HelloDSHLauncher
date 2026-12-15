@@ -1,0 +1,41 @@
+[package]
+name = "hellodshlauncher"
+version = "0.1.0"
+description = "多版本 DeepSeek Harness 实例启动器"
+authors = ["xiaosu"]
+edition = "2021"
+
+[lib]
+name = "dshl_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+anyhow = "1.0.104"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt", "ansi"] }
+time = { version = "0.3.55", features = ["formatting", "macros", "local-offset"] }
+portable-pty = "0.8"
+directories = "6.0.0"
+tokio = { version = "1.53.1", features = ["full"] }
+reqwest = { version = "0.13.4", features = ["json", "gzip"] }
+uuid = { version = "1", features = ["v4"] }
+system-theme = "0.3.0"
+futures-util = "0.3.33"
+zstd = "0.13"
+sha2 = "0.10"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

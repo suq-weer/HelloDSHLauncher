@@ -1,0 +1,326 @@
+/*
+ * BA 主题的语义层 —— 浅色与深色两套取值。
+ *
+ * 依据 ba-frontend-style：深色模式只换承载面与文字层级，不引入第二套强调色。
+ * 按钮的四种填充（青蓝 / 浅蓝 / 白 / 黄）在深色下保持不变——它们在深蓝底上
+ * 仍然是明确的亮面；藏青、深蓝与灰色继续只出现在文字、描边、背景与禁用态。
+ *
+ * 用法：html[data-theme="dark"] 由 src/libs/theme.ts 写入；首次绘制前由
+ * index.html 的内联脚本预置，避免闪白。
+ */
+
+:root {
+  color-scheme: light;
+
+  /* 承载面：页面 / 顶栏 / 侧栏 / 卡片 / 输入 / 槽位 */
+  --dshl-bg: #b7e0f6;
+  --dshl-topbar: #ffffff;
+  --dshl-sidenav: #c5eafb;
+  --dshl-sidenav-hover: #d8f1fc;
+  --dshl-sidenav-active: #ffffff;
+  --dshl-sidenav-border: #a9cfe0;
+  --dshl-surface: #ffffff;
+  --dshl-surface-2: #f3f8fc;
+  --dshl-surface-3: #e3eef6;
+  --dshl-surface-soft: #f7fbfd;
+  --dshl-surface-translucent: rgb(255 255 255 / 0.72);
+  --dshl-pill: rgb(255 255 255 / 0.7);
+
+  /* 文字层级 */
+  --dshl-text: #2d4664;
+  --dshl-text-soft: #4c5866;
+  --dshl-text-muted: #5a626e;
+  --dshl-text-faint: #8b98a3;
+  --dshl-text-inverse: #ffffff;
+
+  /* 结构线与强调 */
+  --dshl-line: #dce9f2;
+  --dshl-line-soft: #e8f1f7;
+  --dshl-line-strong: #a6bfd1;
+  --dshl-navy: #2d4c72;
+  --dshl-cyan: #72daff;
+  --dshl-accent: #ffd340;
+  --dshl-focus: #2d4c72;
+  --dshl-link: #087cae;
+  --dshl-motif: #86b4ce;
+  --dshl-line-hover: #7fa8c2;
+  --dshl-scroll-thumb: #80cbe8;
+  --dshl-scroll-thumb-hover: #4fb3d8;
+
+  /* 状态标签与开关 */
+  --dshl-tag-bg: #eaf4ff;
+  --dshl-tag-text: #24576d;
+  --dshl-tag-border: #b7d3df;
+  --dshl-nav-text: #24576d;
+  --dshl-nav-active-text: #2d4664;
+  --dshl-ok-border: #a6d8cc;
+  --dshl-launch-border: #ecd79a;
+  --dshl-danger-border: #e2bcbc;
+  --dshl-switch-off: #c9d5dd;
+  --dshl-switch-knob: #ffffff;
+
+  /* 右侧灵动岛胶囊：亮青面在浅深两色下都保持同一块亮面 */
+  --dshl-pill-bg: #72daff;
+  --dshl-pill-text: #2d4664;
+  --dshl-pill-border: #ffffffb3;
+  --dshl-pill-active: #2d4c72;
+  --dshl-pill-active-text: #ffffff;
+
+  /* 提示与状态：语义色只用于文字、图标、描边与角标 */
+  --dshl-note-bg: #dff0fb;
+  --dshl-note-bg-hover: #cfeafb;
+  --dshl-note-text: #2d4664;
+  --dshl-card-foot: #a8e9fc;
+  --dshl-card-running: #2d4c72;
+  --dshl-danger: #a33b3b;
+  --dshl-danger-bg: #f7eaea;
+  --dshl-danger-text: #7c2f2f;
+  --dshl-ok: #1f6f6b;
+  --dshl-ok-bg: #d8f3ec;
+  --dshl-ok-text: #146152;
+  --dshl-launch: #7a5a10;
+  --dshl-launch-bg: #fdf1cf;
+
+  /* 阴影：深色下换成纯黑，否则深蓝投影在深底上等于不存在 */
+  --dshl-shadow-weak: #2d4c7210;
+  --dshl-shadow-soft: #2d4c7226;
+  --dshl-shadow-strong: #2d4c7240;
+  --dshl-scrim: rgb(0 0 0 / 0.5);
+}
+
+/* ------------------------------------------------------------------ */
+/* 深色模式：夜空蓝底 + 抬高的靛蓝承载面 + 保留青蓝/黄色亮面           */
+/* ------------------------------------------------------------------ */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --dshl-bg: #0d1b2b;
+  --dshl-topbar: #14263a;
+  --dshl-sidenav: #101f31;
+  --dshl-sidenav-hover: #1a3048;
+  --dshl-sidenav-active: #1d3551;
+  --dshl-sidenav-border: #24405a;
+  --dshl-surface: #17293d;
+  --dshl-surface-2: #102032;
+  --dshl-surface-3: #1d344c;
+  --dshl-surface-soft: #132538;
+  --dshl-surface-translucent: rgb(23 41 61 / 0.78);
+  --dshl-pill: rgb(20 38 58 / 0.86);
+
+  --dshl-text: #e4eff8;
+  --dshl-text-soft: #b8c9d9;
+  --dshl-text-muted: #93a9bd;
+  --dshl-text-faint: #7b93a8;
+  --dshl-text-inverse: #ffffff;
+
+  --dshl-line: #26415c;
+  --dshl-line-soft: #1d344c;
+  --dshl-line-strong: #3b5d7e;
+  --dshl-navy: #2d4c72;
+  --dshl-focus: #9ed4f2;
+  --dshl-link: #7cd0f0;
+  --dshl-motif: #4a6b85;
+  --dshl-line-hover: #4d7291;
+  --dshl-scroll-thumb: #3f6b8f;
+  --dshl-scroll-thumb-hover: #5c8fb5;
+
+  --dshl-tag-bg: #1b3450;
+  --dshl-tag-text: #bcd8ee;
+  --dshl-tag-border: #2c4a67;
+  --dshl-nav-text: #c2d8ea;
+  --dshl-nav-active-text: #eef6fd;
+  --dshl-ok-border: #1f5c4e;
+  --dshl-launch-border: #6b571f;
+  --dshl-danger-border: #6e3a44;
+  --dshl-switch-off: #35506a;
+  --dshl-switch-knob: #dfeaf4;
+
+  --dshl-pill-bg: #72daff;
+  --dshl-pill-text: #1c3550;
+  --dshl-pill-border: #ffffff40;
+  --dshl-pill-active: #24415f;
+  --dshl-pill-active-text: #f2f9ff;
+
+  --dshl-note-bg: #17324a;
+  --dshl-note-bg-hover: #1d3d57;
+  --dshl-note-text: #d7ebf8;
+  --dshl-card-foot: #2f6f8f;
+  --dshl-card-running: #8fd9ff;
+  --dshl-danger: #ff9d9d;
+  --dshl-danger-bg: #3a2430;
+  --dshl-danger-text: #ffb3b3;
+  --dshl-ok: #6fe0c4;
+  --dshl-ok-bg: #123c34;
+  --dshl-ok-text: #7fe0c0;
+  --dshl-launch: #ffd88a;
+  --dshl-launch-bg: #3a3117;
+
+  --dshl-shadow-weak: #0000004d;
+  --dshl-shadow-soft: #00000066;
+  --dshl-shadow-strong: #00000080;
+  --dshl-scrim: rgb(0 0 0 / 0.64);
+}
+
+/* 深色下背景贴图用正片叠底压成夜色，几何亮带仍然是「加亮呼吸」。 */
+html[data-theme="dark"] .dshl-shell {
+  background-blend-mode: multiply;
+}
+
+html[data-theme="dark"] .dshl-shell::before {
+  opacity: 0.12;
+}
+
+html[data-theme="dark"] .dshl-shell::after {
+  opacity: 0.26;
+}
+
+html[data-theme="dark"] .dshl-shell::before,
+html[data-theme="dark"] .dshl-shell::after {
+  animation-name: dshl-breathe-dark;
+}
+
+@keyframes dshl-breathe-dark {
+  from {
+    opacity: 0.12;
+  }
+  to {
+    opacity: 0.3;
+  }
+}
+
+/* 减少动态效果时背景不再呼吸：dark 的 animation-name 优先级高于 main.css 的 animation:none */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"] .dshl-shell::before,
+  html[data-theme="dark"] .dshl-shell::after {
+    animation: none;
+    opacity: 0.2;
+  }
+}
+
+/* 顶栏左侧的三角拼片在深色顶栏上要收一点，否则一片亮块抢标题 */
+html[data-theme="dark"] .ba-topbar::before {
+  opacity: 0.16;
+}
+
+/* ------------------------------------------------------------------ */
+/* BA 共享组件的深色承接                                              */
+/* ------------------------------------------------------------------ */
+html[data-theme="dark"] .ba-theme {
+  --ba-ink: var(--dshl-text);
+  --ba-muted: var(--dshl-text-muted);
+  --ba-line: var(--dshl-line);
+  --ba-paper: var(--dshl-surface);
+  --ba-popup: var(--dshl-surface);
+  --ba-icon: #9ec6e8;
+  --ba-scrim: var(--dshl-scrim);
+  background: var(--dshl-bg);
+  color: var(--dshl-text);
+}
+
+html[data-theme="dark"] .ba-theme :focus-visible {
+  outline-color: var(--dshl-focus);
+}
+
+html[data-theme="dark"] .ba-panel {
+  background: var(--dshl-surface);
+  border-color: var(--dshl-line);
+  box-shadow: 0 3px 9px var(--dshl-shadow-weak);
+}
+
+html[data-theme="dark"] .ba-input {
+  background: var(--dshl-surface-2);
+  border-color: var(--dshl-line-strong);
+  color: var(--dshl-text);
+}
+
+html[data-theme="dark"] .ba-input:focus {
+  background: var(--dshl-surface-3);
+  border-color: var(--dshl-focus);
+}
+
+/* 禁用态：深色面 + 灰蓝字，不用亮灰假装可点 */
+html[data-theme="dark"] .ba-button:disabled {
+  --ba-button-fill: #2a4259;
+  color: #7d95ab;
+}
+
+/*
+ * 亮面按钮的文字固定用藏青：青蓝/浅蓝/白/黄四种填充在深色下仍是亮面，
+ * 若继承深色主题的浅色文字，白底按钮会变成一块看不见字的白块。
+ */
+html[data-theme="dark"] .ba-button {
+  color: #22405e;
+}
+
+html[data-theme="dark"] .ba-button--accent {
+  color: var(--ba-navy);
+}
+
+/* 无框与描边按钮反过来：没有亮面托底，文字必须是浅色 */
+html[data-theme="dark"] .ba-button--ghost,
+html[data-theme="dark"] .ba-button--outline {
+  color: #cfe6f7;
+}
+
+html[data-theme="dark"] .ba-button--ghost:hover:not(:disabled) {
+  background: var(--dshl-surface-3);
+}
+
+html[data-theme="dark"] .ba-button--outline:hover:not(:disabled)::before {
+  box-shadow:
+    inset 0 0 0 2px currentColor,
+    0 0 0 3px #72daff33;
+}
+
+html[data-theme="dark"] .ba-button--loading::after {
+  border-color: #22405e33;
+  border-top-color: #22405e;
+}
+
+html[data-theme="dark"] .ba-button--loading.ba-button--outline::after,
+html[data-theme="dark"] .ba-button--loading.ba-button--ghost::after {
+  border-color: #cfe6f733;
+  border-top-color: #cfe6f7;
+}
+
+html[data-theme="dark"] .ba-button::before {
+  box-shadow: 0 3px 5px var(--dshl-shadow-strong);
+}
+
+/* 弹窗：标题带比内容区略亮一档，右下装饰压到低透明度 */
+html[data-theme="dark"] .ba-dialog {
+  background: var(--dshl-surface);
+  border-color: #2b4763;
+  box-shadow: 0 18px 50px #0000008c;
+}
+
+html[data-theme="dark"] .ba-dialog::after {
+  opacity: 0.2;
+}
+
+html[data-theme="dark"] .ba-dialog__header {
+  background: #1e344b;
+  border-bottom-color: #2c4a67;
+}
+
+html[data-theme="dark"] .ba-dialog__header::before {
+  opacity: 0.22;
+}
+
+html[data-theme="dark"] .ba-dialog__close:hover {
+  color: var(--dshl-cyan);
+}
+
+html[data-theme="dark"] .ba-dialog__body {
+  scrollbar-color: var(--dshl-scroll-thumb) var(--dshl-surface-2);
+}
+
+html[data-theme="dark"] .ba-dialog__footer {
+  background: #142334c7;
+  border-top-color: #2a4662;
+}
+
+html[data-theme="dark"] .ba-spinner {
+  border-color: #e4eff830;
+  border-top-color: var(--dshl-text);
+}

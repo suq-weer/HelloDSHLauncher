@@ -1,0 +1,34 @@
+{
+  "name": "hello-dsh-launcher",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@mdit/plugin-footnote": "^1.3.0",
+    "@mdit/plugin-tasklist": "^1.3.1",
+    "@mdit/plugin-tex": "^1.3.0",
+    "@shikijs/langs": "^4.6.1",
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-opener": "^2",
+    "dompurify": "^3.5.1",
+    "katex": "^0.18.10",
+    "markdown-it": "^15.0.3",
+    "shiki": "^4.6.1",
+    "vue": "^3.5.13",
+    "vue-router": "^5.2.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@vitejs/plugin-vue": "^6.0.7",
+    "typescript": "~6.0.3",
+    "vite": "^8.0.16",
+    "vue-tsc": "^3.3.5"
+  }
+}
